@@ -76,7 +76,7 @@ steam_running() {
 if ! steam_running; then
 	log=~/.steam/steam/logs/connection_log.txt
 	offset=$(stat -c %s $log 2>/dev/null || echo 0)
-	setsid -f steam >/dev/null 2>&1
+	setsid -f steam -silent >/dev/null 2>&1
 
 	deadline=$((SECONDS + 60))
 	until steam_running && tail -c +$((offset + 1)) $log 2>/dev/null | grep -q '\[Logged On.*processing complete'; do
